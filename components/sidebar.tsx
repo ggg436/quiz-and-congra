@@ -1,10 +1,5 @@
 import Link from "next/link";
 import Image from "next/image";
-import {
-  ClerkLoading,
-  ClerkLoaded,
-  UserButton,
-} from "@clerk/nextjs";
 import { Loader } from "lucide-react";
 
 import { cn } from "@/lib/utils";
@@ -52,12 +47,7 @@ export const Sidebar = ({ className }: Props) => {
         />
       </div>
       <div className="p-4">
-        <ClerkLoading>
-          <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
-        </ClerkLoading>
-        <ClerkLoaded>
-          <UserButton afterSignOutUrl="/" />
-        </ClerkLoaded>
+        <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
       </div>
     </div>
   );

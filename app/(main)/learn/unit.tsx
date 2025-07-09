@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { lessons, units } from "@/db/schema"
 
 import { UnitBanner } from "./unit-banner";
@@ -26,6 +27,8 @@ export const Unit = ({
   activeLesson,
   activeLessonPercentage,
 }: Props) => {
+  const [showQuestionsForLesson, setShowQuestionsForLesson] = useState<number | null>(null);
+
   return (
     <>
       <UnitBanner title={title} description={description} />
@@ -33,17 +36,40 @@ export const Unit = ({
         {lessons.map((lesson, index) => {
           const isCurrent = lesson.id === activeLesson?.id;
           const isLocked = !lesson.completed && !isCurrent;
+          const isFirst = index === 0;
 
           return (
-            <LessonButton
-              key={lesson.id}
-              id={lesson.id}
-              index={index}
-              totalCount={lessons.length - 1}
-              current={isCurrent}
-              locked={isLocked}
-              percentage={activeLessonPercentage}
-            />
+            <div key={lesson.id}>
+              <div onClick={() => {
+                if (isFirst && !isLocked) setShowQuestionsForLesson(lesson.id);
+              }}>
+                <LessonButton
+                  id={lesson.id}
+                  index={index}
+                  totalCount={lessons.length - 1}
+                  current={isCurrent}
+                  locked={isLocked}
+                  percentage={activeLessonPercentage}
+                />
+              </div>
+              {showQuestionsForLesson === lesson.id && isFirst && (
+                <div className="mt-4 p-4 bg-white rounded shadow">
+                  <h2 className="font-bold mb-2">Questions</h2>
+                  {lesson.challenges && lesson.challenges.length > 0 ? (
+                    <ul>
+                      {lesson.challenges.map((q) => (
+                        <li key={q.id} className="mb-2">
+                          <div className="font-semibold">{q.question}</div>
+                          <div className="ml-4">Options: {q.options.join(", ")}</div>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <div>No questions for this lesson.</div>
+                  )}
+                </div>
+              )}
+            </div>
           );
         })}
       </div>

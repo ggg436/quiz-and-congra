@@ -1,12 +1,8 @@
-import { authMiddleware } from "@clerk/nextjs";
- 
-export default authMiddleware({
-  publicRoutes: ["/", "/api/webhooks/stripe"],
-});
- 
-export const config = {
-  // Protects all routes, including api/trpc.
-  // See https://clerk.com/docs/references/nextjs/auth-middleware
-  // for more information about configuring your Middleware
-  matcher: ["/((?!.+\\.[\\w]+$|_next).*)", "/", "/(api|trpc)(.*)"],
-};
+import { NextResponse } from "next/server";
+
+// Clerk middleware removed. If you need custom middleware, add it here.
+// No middleware is currently used.
+export function middleware() {
+  // No-op middleware
+  return NextResponse.next();
+}

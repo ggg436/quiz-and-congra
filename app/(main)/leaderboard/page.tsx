@@ -4,26 +4,26 @@ import { redirect } from "next/navigation";
 import { FeedWrapper } from "@/components/feed-wrapper";
 import { UserProgress } from "@/components/user-progress";
 import { StickyWrapper } from "@/components/sticky-wrapper";
-import { getTopTenUsers, getUserProgress, getUserSubscription } from "@/db/queries";
 import { Separator } from "@/components/ui/separator";
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
 import { Promo } from "@/components/promo";
 import { Quests } from "@/components/quests";
 
-const LearderboardPage = async () => {
-  const userProgressData = getUserProgress();
-  const userSubscriptionData = getUserSubscription();
-  const leaderboardData = getTopTenUsers();
+const mockUserProgress = {
+  activeCourse: { title: "Demo Course" },
+  hearts: 5,
+  points: 0,
+};
+const mockUserSubscription = { isActive: false };
+const mockLeaderboard = [
+  { userId: 1, userName: "Demo User", userImageSrc: "/mascot.svg", points: 0 },
+];
 
-  const [
-    userProgress,
-    userSubscription,
-    leaderboard,
-  ] = await Promise.all([
-    userProgressData,
-    userSubscriptionData,
-    leaderboardData,
-  ]);
+const LearderboardPage = async () => {
+  // Use mock data since DB/auth is removed
+  const userProgress = mockUserProgress;
+  const userSubscription = mockUserSubscription;
+  const leaderboard = mockLeaderboard;
 
   if (!userProgress || !userProgress.activeCourse) {
     redirect("/courses");
@@ -60,7 +60,7 @@ const LearderboardPage = async () => {
             See where you stand among other learners in the community.
           </p>
           <Separator className="mb-4 h-0.5 rounded-full" />
-          {leaderboard.map((userProgress, index) => (
+          {leaderboard.map((userProgress: any, index: number) => (
             <div 
               key={userProgress.userId}
               className="flex items-center w-full p-2 px-4 rounded-xl hover:bg-gray-200/50"

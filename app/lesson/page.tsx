@@ -1,33 +1,27 @@
 import { redirect } from "next/navigation";
 
-import { getLesson, getUserProgress, getUserSubscription } from "@/db/queries";
-
 import { Quiz } from "./quiz";
 
-const LessonPage = async () => {
-  const lessonData = getLesson();
-  const userProgressData = getUserProgress();
-  const userSubscriptionData = getUserSubscription();
+const mockLesson = {
+  id: 1,
+  challenges: [],
+};
+const mockUserProgress = { hearts: 5 };
+const mockUserSubscription = { isActive: false };
 
-  const [
-    lesson,
-    userProgress,
-    userSubscription,
-  ] = await Promise.all([
-    lessonData,
-    userProgressData,
-    userSubscriptionData,
-  ]);
+const LessonPage = async () => {
+  // Use mock data since DB/auth is removed
+  const lesson = mockLesson;
+  const userProgress = mockUserProgress;
+  const userSubscription = mockUserSubscription;
 
   if (!lesson || !userProgress) {
     redirect("/learn");
   }
 
-  const initialPercentage = lesson.challenges
-    .filter((challenge) => challenge.completed)
-    .length / lesson.challenges.length * 100;
+  const initialPercentage = 0;
 
-  return ( 
+  return (
     <Quiz
       initialLessonId={lesson.id}
       initialLessonChallenges={lesson.challenges}
@@ -37,5 +31,5 @@ const LessonPage = async () => {
     />
   );
 };
- 
+
 export default LessonPage;

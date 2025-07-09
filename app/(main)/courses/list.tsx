@@ -1,34 +1,36 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
-import { useTransition } from "react";
 import { useRouter } from "next/navigation";
-
-import { courses, userProgress } from "@/db/schema";
-import { upsertUserProgress } from "@/actions/user-progress";
 
 import { Card } from "./card";
 
+type Course = {
+  id: number;
+  title: string;
+  imageSrc: string;
+};
+
 type Props = {
-  courses: typeof courses.$inferSelect[];
-  activeCourseId?: typeof userProgress.$inferSelect.activeCourseId;
+  courses: Course[];
+  activeCourseId?: number;
 };
 
 export const List = ({ courses, activeCourseId }: Props) => {
   const router = useRouter();
-  const [pending, startTransition] = useTransition();
+  const [selectedCourseId, setSelectedCourseId] = useState<number | undefined>(activeCourseId);
+
+  useEffect(() => {
+    // On mount, load from localStorage if available
+    const stored = window.localStorage.getItem("selectedCourseId");
+    if (stored) setSelectedCourseId(Number(stored));
+  }, []);
 
   const onClick = (id: number) => {
-    if (pending) return;
-
-    if (id === activeCourseId) {
-      return router.push("/learn");
-    }
-
-    startTransition(() => {
-      upsertUserProgress(id)  
-        .catch(() => toast.error("Something went wrong."));
-    });
+    setSelectedCourseId(id);
+    window.localStorage.setItem("selectedCourseId", String(id));
+    router.push("/learn");
   };
 
   return (
@@ -40,8 +42,7 @@ export const List = ({ courses, activeCourseId }: Props) => {
           title={course.title}
           imageSrc={course.imageSrc}
           onClick={onClick}
-          disabled={pending}
-          active={course.id === activeCourseId}
+          active={selectedCourseId === course.id}
         />
       ))}
     </div>

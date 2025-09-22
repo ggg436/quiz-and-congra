@@ -3,9 +3,7 @@
 import { List } from "./list";
 
 const mockCourses = [
-  { id: 1, title: "Nepali", imageSrc: "/np.svg" },
-  { id: 2, title: "English", imageSrc: "/en.svg" },
-  { id: 3, title: "Spanish", imageSrc: "/es.svg" },
+  { id: 1, title: "Spanish", imageSrc: "/es.svg" },
 ];
 const mockUserProgress = { activeCourseId: 1 };
 

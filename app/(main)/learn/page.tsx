@@ -14,17 +14,29 @@ import { Header } from "./header";
 
 // Helper to generate lessons with demo questions
 type Challenge = { id: number; question: string; options: string[]; answer: string; completed: boolean };
-type Lesson = { id: number; title: string; challenges: Challenge[] };
-function generateLessons(lang: "Nepali" | "English" | "Spanish"): Lesson[] {
+type Lesson = { id: number; title: string; challenges: Challenge[]; completed: boolean };
+function generateLessons(lang: "Spanish"): Lesson[] {
   return [
     {
       id: 1,
-      title: "Lesson 1",
-      challenges: [],
+      title: "Basics 1",
+      completed: false,
+      challenges: [
+        { id: 101, question: "Which one of these is 'the man'?", options: ["el hombre", "la mujer", "el chico"], answer: "el hombre", completed: false },
+        { id: 102, question: "Which one of these is 'the woman'?", options: ["el hombre", "la mujer", "el chico"], answer: "la mujer", completed: false },
+        { id: 103, question: "Which one of these is 'the boy'?", options: ["el chico", "el hombre", "la mujer"], answer: "el chico", completed: false },
+        { id: 104, question: "Translate: the girl", options: ["la niña", "el chico", "la mujer"], answer: "la niña", completed: false },
+        { id: 105, question: "Translate: the robot", options: ["el robot", "el hombre", "la mujer"], answer: "el robot", completed: false },
+        { id: 106, question: "Translate: the apple", options: ["la manzana", "el pan", "el queso"], answer: "la manzana", completed: false },
+        { id: 107, question: "Match the following (man, woman, boy)", options: ["man → el hombre", "woman → la mujer", "boy → el chico"], answer: "man → el hombre", completed: false },
+        { id: 108, question: "True or False: 'la mujer' means 'the woman'", options: ["True", "False"], answer: "True", completed: false },
+        { id: 109, question: "Fill in the blank: __ es un robot", options: ["El", "La", "Los"], answer: "El", completed: false },
+      ],
     },
-    ...Array.from({ length: 5 }, (_, i) => ({
+    ...Array.from({ length: 2 }, (_, i) => ({
       id: i + 2,
       title: `Lesson ${i + 2}`,
+      completed: false,
       challenges: [],
     })),
   ];
@@ -33,32 +45,6 @@ function generateLessons(lang: "Nepali" | "English" | "Spanish"): Lesson[] {
 const mockCourses = [
   {
     id: 1,
-    title: "Nepali",
-    units: [
-      {
-        id: 1,
-        order: 1,
-        description: "Learn the basics of Nepali in Unit 1",
-        title: "Unit 1",
-        lessons: generateLessons("Nepali"),
-      },
-    ],
-  },
-  {
-    id: 2,
-    title: "English",
-    units: [
-      {
-        id: 1,
-        order: 1,
-        description: "Learn the basics of English in Unit 1",
-        title: "Unit 1",
-        lessons: generateLessons("English"),
-      },
-    ],
-  },
-  {
-    id: 3,
     title: "Spanish",
     units: [
       {
@@ -73,11 +59,11 @@ const mockCourses = [
 ];
 
 const mockUserProgress = {
-  activeCourse: { title: "Nepali" },
+  activeCourse: { title: "Spanish" },
   hearts: 5,
   points: 0,
 };
-const mockCourseProgress = { activeLesson: null };
+const mockCourseProgress = { activeLesson: undefined };
 const mockLessonPercentage = 0;
 const mockUserSubscription = { isActive: false };
 
